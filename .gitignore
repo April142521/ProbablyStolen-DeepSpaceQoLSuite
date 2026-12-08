@@ -1,0 +1,14 @@
+# Local publishing & personal files
+workshop_upload.vdf
+WORKSHOP_DESCRIPTION.md
+*.vdf
+*.user
+*.suo
+
+# Build outputs
+bin/
+obj/
+*.dll
+*.pdb
+*.exe
+.vs/

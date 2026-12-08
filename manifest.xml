@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModManifest>
+  <ID>april.deepspace.qol_suite</ID>
+  <Name>深空当铺全能本地助手 (DeepSpace QoL Suite)</Name>
+  <Author>四月是谁不重要</Author>
+  <ModVersion>2.1.0</ModVersion>
+  <Description>纯净零毒本地综合辅助Mod v2.1：自带原创像素艺术图标、拾荒一键2D背包+口袋最大价值打包、全产业跨链智能联产(按手头资源自动做出最高纯度化学品/顶级红酒/纯净水/优选播种/熔炉投料)、一键识别改造人、一键鉴定真假与精准估值、按客户需求选货、超大容量多页防安检走私箱、全产业自动化中枢与增强一键整理，零危险权限全面兼容。</Description>
+  <GameVersions>
+    <Version>0.46D</Version>
+  </GameVersions>
+  <Assemblies>
+    <Assembly>DeepSpaceQoLSuite.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</ModManifest>
