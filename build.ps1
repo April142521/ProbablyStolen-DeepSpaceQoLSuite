@@ -13,18 +13,30 @@ if ([string]::IsNullOrWhiteSpace($GameDir)) {
         "D:\Steam\steamapps\common\Probably Stolen",
         "D:\SteamLibrary\steamapps\common\Probably Stolen",
         "E:\Steam\steamapps\common\Probably Stolen",
-        "E:\SteamLibrary\steamapps\common\Probably Stolen"
+        "E:\SteamLibrary\steamapps\common\Probably Stolen",
+        "F:\Steam\steamapps\common\Probably Stolen",
+        "F:\SteamLibrary\steamapps\common\Probably Stolen"
     )
+    foreach ($vdf in @("C:\Program Files (x86)\Steam\steamapps\libraryfolders.vdf", "C:\Program Files\Steam\steamapps\libraryfolders.vdf", "D:\Steam\steamapps\libraryfolders.vdf")) {
+        if (Test-Path $vdf) {
+            $content = Get-Content $vdf -Raw -ErrorAction SilentlyContinue
+            foreach ($m in [regex]::Matches($content, '"path"\s+"([^"]+)"')) {
+                $lib = ($m.Groups[1].Value -replace '\\\\', '\')
+                $cand = Join-Path $lib "steamapps\common\Probably Stolen"
+                if ($candidates -notcontains $cand) { $candidates += $cand }
+            }
+        }
+    }
     foreach ($c in $candidates) {
-        if (Test-Path $c) {
+        if (Test-Path (Join-Path $c "Probably Stolen_Data\Managed\Assembly-CSharp.dll")) {
             $GameDir = $c
             break
         }
     }
 }
 
-if ([string]::IsNullOrWhiteSpace($GameDir) -or -not (Test-Path $GameDir)) {
-    throw "Could not auto-locate 'Probably Stolen'. Please pass -GameDir '<path to Probably Stolen>'."
+if ([string]::IsNullOrWhiteSpace($GameDir) -or -not (Test-Path (Join-Path $GameDir "Probably Stolen_Data\Managed\Assembly-CSharp.dll"))) {
+    throw "Could not auto-locate 'Probably Stolen' with Managed DLLs. Please pass -GameDir '<path to Probably Stolen>'."
 }
 
 $managedDir = Join-Path $GameDir "Probably Stolen_Data\Managed"
